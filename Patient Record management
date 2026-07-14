@@ -1,0 +1,101 @@
+# Patient Record Management System
+
+# List to store patient records
+patients = []
+
+# Function to add patient
+def add_patient():
+    pid = input("Enter Patient ID: ")
+    name = input("Enter Patient Name: ")
+    age = input("Enter Age: ")
+    disease = input("Enter Disease: ")
+    
+    patient = {
+        "ID": pid,
+        "Name": name,
+        "Age": age,
+        "Disease": disease
+    }
+    
+    patients.append(patient)
+    print("Patient added successfully!\n")
+
+
+# Function to view all patients
+def view_patients():
+    if len(patients) == 0:
+        print("No patient records found.\n")
+    else:
+        print("\nPatient Records:")
+        for p in patients:
+            print(p)
+        print()
+
+
+# Function to search patient
+def search_patient():
+    pid = input("Enter Patient ID to search: ")
+    
+    for p in patients:
+        if p["ID"] == pid:
+            print("Patient Found:", p, "\n")
+            return
+    
+    print("Patient not found.\n")
+
+
+# Function to update patient
+def update_patient():
+    pid = input("Enter Patient ID to update: ")
+    
+    for p in patients:
+        if p["ID"] == pid:
+            p["Name"] = input("Enter new name: ")
+            p["Age"] = input("Enter new age: ")
+            p["Disease"] = input("Enter new disease: ")
+            print("Patient updated successfully!\n")
+            return
+    
+    print("Patient not found.\n")
+
+
+# Function to delete patient
+def delete_patient():
+    pid = input("Enter Patient ID to delete: ")
+    
+    for p in patients:
+        if p["ID"] == pid:
+            patients.remove(p)
+            print("Patient deleted successfully!\n")
+            return
+    
+    print("Patient not found.\n")
+
+
+# Main menu
+while True:
+    print("=== Patient Record Management System ===")
+    print("1. Add Patient")
+    print("2. View Patients")
+    print("3. Search Patient")
+    print("4. Update Patient")
+    print("5. Delete Patient")
+    print("6. Exit")
+    
+    choice = input("Enter your choice: ")
+    
+    if choice == "1":
+        add_patient()
+    elif choice == "2":
+        view_patients()
+    elif choice == "3":
+        search_patient()
+    elif choice == "4":
+        update_patient()
+    elif choice == "5":
+        delete_patient()
+    elif choice == "6":
+        print("Exiting system...")
+        break
+    else:
+        print("Invalid choice. Try again.\n")
